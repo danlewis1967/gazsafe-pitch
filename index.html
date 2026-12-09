@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GazSafe Pitch 3.0</title><meta name="claude:search" content="A extended sales pitch for GazSafe, a gas safety certificate app for plumbers and gas engineers. Page through the slides with Back and Next, on a computer or phone. A view switch shows it inside a drawn phone with a choice of phones and zoom. Dark and light navy slides with orange accents and made-up demo screenshots."><style>:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--navy:#14233a;--orange:#e4572e;--ink:#566579;--vh:100vh}
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GazSafe Pitch 3.0</title><meta name="claude:search" content="A extended sales pitch for GazSafe, a gas safety certificate app for plumbers and gas engineers. Page through the slides with Back and Next, on a computer or phone. On a phone it shows a phone-shaped version with phone pictures; on a computer it shows the full-size version. Add ?preview to the link on a computer to get a view switch with a drawn phone. Dark and light navy slides with orange accents and made-up demo screenshots."><style>:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--navy:#14233a;--orange:#e4572e;--ink:#566579;--vh:100vh}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#bar{animation:none!important;width:100%}}
 *{box-sizing:border-box}body{margin:0;background:#0b1420;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--navy)}
 button{font-family:inherit}
@@ -48,6 +48,7 @@ h2{font-size:clamp(28px,6.4cqw,48px);letter-spacing:-.02em;line-height:1.12;marg
  .pc{max-width:none}.pc.small{width:78%}
  .art:has(.pc):has(.ph){position:relative}
 }
+@container vp (max-width:759px){.art:has(.ph) .pc{display:none}.slide:not(.cover):not(.last) .art .ph~.ph{display:none}}
 @media print{#viewbar,#nav{display:none}.slide{display:flex!important;page-break-after:always}}
 
 #spd{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:24px;min-height:48px;padding:0 10px;font-size:16px;font-weight:600;cursor:pointer}#spd option{color:#000}
@@ -95,7 +96,7 @@ function layout(){
   $('zl').textContent=Math.round(s*100)+'%';$('zf').classList.toggle('on',zoom==='fit');
 }
 function setMode(m){var y=getY();mode=m;body.classList.toggle('phone',m==='phone');$('vN').classList.toggle('on',m==='normal');$('vP').classList.toggle('on',m==='phone');layout();setTimeout(function(){setY(y)},0)}
-if(!real){vb.hidden=false;$('vN').onclick=function(){setMode('normal')};$('vP').onclick=function(){setMode('phone')};
+if(!real&&/[?&]preview/.test(location.search)){vb.hidden=false;$('vN').onclick=function(){setMode('normal')};$('vP').onclick=function(){setMode('phone')};
   sel.onchange=function(){idx=+sel.value;try{localStorage.setItem('gzp15model',idx)}catch(e){}layout()};
   function cs(){if(zoom==='fit'){var s=Math.min(1,(innerHeight-(vb.offsetHeight||52)-28)/(PHONES[idx].h+24));var k=0;STEPS.forEach(function(v,i){if(v/100<=s+.001)k=i});return k}return zoom}
   $('zm').onclick=function(){var k=cs();zoom=Math.max(0,(zoom==='fit'?k:zoom)-1);layout()};
